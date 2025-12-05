@@ -55,3 +55,4 @@ logs/
 # data/
 # debug/
 
+node_modules/
