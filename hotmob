@@ -1,0 +1,171 @@
+#!/bin/bash
+
+# BuzzScore Script
+# Manages backend API, frontend development servers, and manual scraping
+# Usage:
+#   ./hotmob start                    - Start both servers
+#   ./hotmob scrape <game_id>         - Scrape a single game
+#   ./hotmob scrape-date <date>       - Scrape all games from a date
+#   ./hotmob scrape-multiple <ids...> - Scrape multiple games
+
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR"
+
+# Handle scrape commands
+if [ "$1" == "scrape" ] || [ "$1" == "scrape-date" ] || [ "$1" == "scrape-multiple" ]; then
+    python3 -m puckiq_api.cli "$@"
+    exit $?
+fi
+
+# Check command for start
+if [ "$1" != "start" ]; then
+    echo "Usage:"
+    echo "  ./hotmob start                    - Start both backend API and frontend development servers"
+    echo "  ./hotmob scrape <game_id> [options]         - Scrape a single game"
+    echo "  ./hotmob scrape-date <date> [options]       - Scrape all games from a date (YYYY-MM-DD)"
+    echo "  ./hotmob scrape-multiple <id1> <id2> ... [options] - Scrape multiple games"
+    echo ""
+    echo "Scrape options:"
+    echo "  --nst-only        - Scrape only NST data (skip Moneypuck)"
+    echo "  --moneypuck-only  - Scrape only Moneypuck data (skip NST)"
+    echo "  --force           - Force re-scrape even if data is cached"
+    echo "  --verbose, -v     - Enable verbose logging"
+    echo ""
+    echo "Examples:"
+    echo "  ./hotmob scrape 2025020353"
+    echo "  ./hotmob scrape 2025020353 --nst-only --force"
+    echo "  ./hotmob scrape-date 2025-11-24"
+    echo "  ./hotmob scrape-multiple 2025020353 2025020354 2025020355"
+    exit 1
+fi
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR"
+
+# Function to cleanup on exit
+cleanup() {
+    echo -e "\n${YELLOW}Shutting down servers...${NC}"
+    if [ ! -z "$BACKEND_PID" ]; then
+        kill $BACKEND_PID 2>/dev/null || true
+    fi
+    if [ ! -z "$FRONTEND_PID" ]; then
+        kill $FRONTEND_PID 2>/dev/null || true
+    fi
+    # Kill any remaining processes
+    pkill -f "uvicorn.*puckiq_api.main:app" 2>/dev/null || true
+    pkill -f "next dev" 2>/dev/null || true
+    echo -e "${GREEN}Servers stopped.${NC}"
+    exit 0
+}
+
+# Set up signal handlers
+trap cleanup SIGINT SIGTERM
+
+# Check if Python 3 is available
+if ! command -v python3 &> /dev/null; then
+    echo -e "${RED}Error: python3 is not installed${NC}"
+    exit 1
+fi
+
+# Check if Node.js is available
+if ! command -v node &> /dev/null; then
+    echo -e "${RED}Error: node is not installed${NC}"
+    exit 1
+fi
+
+# Check if npm is available
+if ! command -v npm &> /dev/null; then
+    echo -e "${RED}Error: npm is not installed${NC}"
+    exit 1
+fi
+
+# Create log directory if it doesn't exist
+mkdir -p /tmp/buzzscore
+BACKEND_LOG="/tmp/buzzscore/backend.log"
+FRONTEND_LOG="/tmp/buzzscore/frontend.log"
+
+echo -e "${GREEN}Starting BuzzScore Development Servers...${NC}"
+echo ""
+
+# Start Backend API
+echo -e "${YELLOW}Starting Backend API (port 8000)...${NC}"
+cd "$SCRIPT_DIR"
+python3 -m uvicorn puckiq_api.main:app --reload --host 0.0.0.0 --port 8000 > "$BACKEND_LOG" 2>&1 &
+BACKEND_PID=$!
+
+# Wait a moment for backend to start
+sleep 2
+
+# Check if backend started successfully
+if ! kill -0 $BACKEND_PID 2>/dev/null; then
+    echo -e "${RED}Error: Backend failed to start. Check $BACKEND_LOG${NC}"
+    cat "$BACKEND_LOG"
+    exit 1
+fi
+
+echo -e "${GREEN}✓ Backend API started (PID: $BACKEND_PID)${NC}"
+echo "  Logs: $BACKEND_LOG"
+echo "  URL: http://localhost:8000"
+echo ""
+
+# Start Frontend
+echo -e "${YELLOW}Starting Frontend (port 3000)...${NC}"
+cd "$SCRIPT_DIR/frontend"
+npm run dev > "$FRONTEND_LOG" 2>&1 &
+FRONTEND_PID=$!
+
+# Wait a moment for frontend to start
+sleep 3
+
+# Check if frontend started successfully
+if ! kill -0 $FRONTEND_PID 2>/dev/null; then
+    echo -e "${RED}Error: Frontend failed to start. Check $FRONTEND_LOG${NC}"
+    cat "$FRONTEND_LOG"
+    cleanup
+    exit 1
+fi
+
+echo -e "${GREEN}✓ Frontend started (PID: $FRONTEND_PID)${NC}"
+echo "  Logs: $FRONTEND_LOG"
+echo "  URL: http://localhost:3000"
+echo ""
+
+echo -e "${GREEN}════════════════════════════════════════${NC}"
+echo -e "${GREEN}  BuzzScore is running!${NC}"
+echo -e "${GREEN}════════════════════════════════════════${NC}"
+echo ""
+echo "Backend API: http://localhost:8000"
+echo "Frontend:    http://localhost:3000"
+echo "API Docs:    http://localhost:8000/docs"
+echo ""
+echo -e "${YELLOW}Press Ctrl+C to stop all servers${NC}"
+echo ""
+
+# Keep script running and show status
+echo -e "${GREEN}Servers are running. Monitoring...${NC}"
+echo ""
+
+# Monitor processes and wait
+while true; do
+    sleep 5
+    # Check if processes are still running
+    if ! kill -0 $BACKEND_PID 2>/dev/null; then
+        echo -e "${RED}Backend process died!${NC}"
+        cleanup
+        exit 1
+    fi
+    if ! kill -0 $FRONTEND_PID 2>/dev/null; then
+        echo -e "${RED}Frontend process died!${NC}"
+        cleanup
+        exit 1
+    fi
+done
+

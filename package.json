@@ -1,0 +1,16 @@
+{
+  "name": "buzzscore",
+  "version": "1.0.0",
+  "description": "BuzzScore NHL Game Tracker",
+  "scripts": {
+    "start": "./hotmob start",
+    "dev": "./hotmob start"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/csv-parse": "^1.1.12",
+    "tsx": "^4.7.0"
+  }
+}
