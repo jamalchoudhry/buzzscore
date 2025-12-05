@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020404",
+  "date": "2025-11-30T22:00:00Z",
+  "status": "OFF",
+  "homeTeam": "CAR",
+  "awayTeam": "CGY",
+  "homeScore": 1,
+  "awayScore": 0,
+  "isLive": false,
+  "period": 4,
+  "periodType": "OT",
+  "timeRemaining": "02:08"
+}

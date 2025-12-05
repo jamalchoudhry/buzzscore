@@ -1,0 +1,2 @@
+player,_player_name,team_abbrev,team,team_full,position,position_raw,rating,TOI,is_home,game_id,season,CF,CA,CF_Percent_With,CF_Percent_Without,FF,FA,FF_Percent_With,FF_Percent_Without,SF,SA,SF_Percent_With,SF_Percent_Without,GF,GA,GF_Percent_With,GF_Percent_Without,xGF,xGA,xGF_Percent_With,xGF_Percent_Without,SCF,SCA,HDCF,HDCA,iCF,iSCF,iHDCF
+Daniil Tarasov,Daniil Tarasov,FLA,FLA,,G,G,6.0,39.0,False,2025020357,20252026,36.0,3.0,2.67,0.923,3.02,8.0,5,3,0.625,12.0,12,0,1.0,18.0,18,0,1.0,1.0,4,33.87,10.67,0.0,0.0,0.0,0.0,0.0,0.0

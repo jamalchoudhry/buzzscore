@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020405",
+  "date": "2025-11-30T23:00:00Z",
+  "status": "OFF",
+  "homeTeam": "DAL",
+  "awayTeam": "OTT",
+  "homeScore": 6,
+  "awayScore": 1,
+  "isLive": false,
+  "period": 3,
+  "periodType": "REG",
+  "timeRemaining": "00:00"
+}

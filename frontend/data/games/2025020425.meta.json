@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020425",
+  "date": "2025-12-04T03:00:00Z",
+  "status": "OFF",
+  "homeTeam": "SJS",
+  "awayTeam": "WSH",
+  "homeScore": 1,
+  "awayScore": 7,
+  "isLive": false,
+  "period": 3,
+  "periodType": "REG",
+  "timeRemaining": "00:00"
+}

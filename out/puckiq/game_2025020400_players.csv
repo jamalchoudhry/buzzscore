@@ -1,0 +1,2 @@
+player,_player_name,team_abbrev,team,team_full,position,position_raw,rating,TOI,is_home,game_id,season,CF,CA,CF_Percent_With,CF_Percent_Without,FF,FA,FF_Percent_With,FF_Percent_Without,SF,SA,SF_Percent_With,SF_Percent_Without,GF,GA,GF_Percent_With,GF_Percent_Without,xGF,xGA,xGF_Percent_With,xGF_Percent_Without,SCF,SCA,HDCF,HDCA,iCF,iSCF,iHDCF
+Alex Nedeljkovic,Alex Nedeljkovic,SJS,SJS,,G,G,6.0,24.0,False,2025020400,20252026,20.0,4.0,2.83,0.833,3.12,8.0,4,4,0.5,5.0,5,0,1.0,11.0,11,0,1.0,0.0,3,31.29,11.5,0.0,0.0,0.0,0.0,0.0,0.0

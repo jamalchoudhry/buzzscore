@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020402",
+  "date": "2025-11-30T18:00:00Z",
+  "status": "LIVE",
+  "homeTeam": "NYI",
+  "awayTeam": "WSH",
+  "homeScore": 0,
+  "awayScore": 1,
+  "isLive": true,
+  "period": 1,
+  "periodType": "REG",
+  "timeRemaining": "10:25"
+}

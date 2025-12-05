@@ -1,0 +1,2 @@
+player,_player_name,team_abbrev,team,team_full,position,position_raw,rating,TOI,is_home,game_id,season,CF,CA,CF_Percent_With,CF_Percent_Without,FF,FA,FF_Percent_With,FF_Percent_Without,SF,SA,SF_Percent_With,SF_Percent_Without,GF,GA,GF_Percent_With,GF_Percent_Without,xGF,xGA,xGF_Percent_With,xGF_Percent_Without,SCF,SCA,HDCF,HDCA,iCF,iSCF,iHDCF
+Samuel Ersson,Samuel Ersson,PHI,PHI,,G,G,6.0,17.0,False,2025020353,20252026,15.0,2.0,2.38,0.882,2.05,5.0,3,2,0.6,9.0,9,0,1.0,3.0,3,0,1.0,0.0,2,25.76,6.0,0.0,0.0,0.0,0.0,0.0,0.0

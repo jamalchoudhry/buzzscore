@@ -1,0 +1,2 @@
+player,_player_name,team_abbrev,team,team_full,position,position_raw,rating,TOI,is_home,game_id,season,CF,CA,CF_Percent_With,CF_Percent_Without,FF,FA,FF_Percent_With,FF_Percent_Without,SF,SA,SF_Percent_With,SF_Percent_Without,GF,GA,GF_Percent_With,GF_Percent_Without,xGF,xGA,xGF_Percent_With,xGF_Percent_Without,SCF,SCA,HDCF,HDCA,iCF,iSCF,iHDCF
+Karel Vejmelka,Karel Vejmelka,UTA,UTA,,G,G,6.0,19.0,False,2025020398,20252026,18.0,1.0,3.04,0.947,1.03,7.0,7,0,1.0,5.0,5,0,1.0,6.0,5,1,0.833,1.0,6,29.58,33.0,0.0,0.0,0.0,0.0,0.0,0.0

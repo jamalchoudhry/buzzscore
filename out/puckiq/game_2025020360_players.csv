@@ -1,0 +1,2 @@
+player,_player_name,team_abbrev,team,team_full,position,position_raw,rating,TOI,is_home,game_id,season,CF,CA,CF_Percent_With,CF_Percent_Without,FF,FA,FF_Percent_With,FF_Percent_Without,SF,SA,SF_Percent_With,SF_Percent_Without,GF,GA,GF_Percent_With,GF_Percent_Without,xGF,xGA,xGF_Percent_With,xGF_Percent_Without,SCF,SCA,HDCF,HDCA,iCF,iSCF,iHDCF
+Jake Oettinger,Jake Oettinger,DAL,DAL,,G,G,6.0,25.0,False,2025020360,20252026,22.0,3.0,2.64,0.880,3.01,7.0,5,2,0.714,3.0,3,0,1.0,13.0,12,1,0.923,4.0,7,40.80,28.67,0.0,0.0,0.0,0.0,0.0,0.0

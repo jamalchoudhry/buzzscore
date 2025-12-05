@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020403",
+  "date": "2025-11-30T20:30:00Z",
+  "status": "LIVE",
+  "homeTeam": "CHI",
+  "awayTeam": "ANA",
+  "homeScore": 3,
+  "awayScore": 3,
+  "isLive": true,
+  "period": 2,
+  "periodType": "REG",
+  "timeRemaining": "07:26"
+}

@@ -1,0 +1,13 @@
+{
+  "gameId": "2025020426",
+  "date": "2025-12-05T00:00:00Z",
+  "status": "OFF",
+  "homeTeam": "BOS",
+  "awayTeam": "STL",
+  "homeScore": 5,
+  "awayScore": 2,
+  "isLive": false,
+  "period": 3,
+  "periodType": "REG",
+  "timeRemaining": "00:00"
+}
